@@ -1,5 +1,6 @@
 // ProfileCard.js
 import { Button, StyleSheet, Text, View } from "react-native";
+import { useEffect } from "react";
 
 export default function ProfileCard({
   name,
@@ -10,6 +11,11 @@ export default function ProfileCard({
   onLike,
   onReset,
 }) {
+  // Log the like count to the console whenever `likes` changes
+  useEffect(() => {
+    console.log(`Like count for ${name} changed to: ${likes}`);
+  }, [likes]);
+
   return (
     <View style={styles.cardContainer}>
       <View style={styles.card}>
