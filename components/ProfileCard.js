@@ -6,6 +6,7 @@ export default function ProfileCard({
   bio,
   location,
   likes,
+  isLiked,
   onLike,
   onReset,
 }) {
@@ -17,7 +18,10 @@ export default function ProfileCard({
         <Text style={styles.location}>{location}</Text>
       </View>
 
-      <Text style={styles.counterText}>Likes: {likes}</Text>
+      <View style={styles.counterRow}>
+        <Text style={styles.counterText}>Likes: {likes}</Text>
+        <Text style={styles.heart}>{isLiked ? "♥" : "♡"}</Text>
+      </View>
 
       <Text style={styles.message}>
         {likes === 0 ? "Be the first to like this!" : "Thanks for the love!"}
@@ -30,7 +34,6 @@ export default function ProfileCard({
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   cardContainer: {
     alignItems: "center",
@@ -59,10 +62,19 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#888888",
   },
+  counterRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 4,
+  },
   counterText: {
     fontSize: 18,
-    marginBottom: 4,
     fontWeight: "600",
+  },
+  heart: {
+    fontSize: 20,
+    color: "#e74c3c",
   },
   message: {
     fontSize: 14,
