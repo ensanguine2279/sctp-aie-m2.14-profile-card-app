@@ -24,6 +24,16 @@ A single-screen app that displays:
 
 - Stored `isLiked` as a dictionary keyed by `profile.id`, to allow dynnamic look up and toggling of boolean state
 
+#### Like count log
+
+- Added a `useEffect` hook inside the `ProfileCard` component
+- Placed `likes` in the dependency array of `useEffect`
+- The callback function will run every time a specific profile's `like` count updates and logs it to the Expo terminal or JS debugger
+
+#### Auto Like
+
+- Added a `isAutoLiking` using `useState` to the `ProfileCard` component
+
 <details>
 <summary>Details</summary>
 

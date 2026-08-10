@@ -1,6 +1,6 @@
 // ProfileCard.js
 import { Button, StyleSheet, Text, View } from "react-native";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function ProfileCard({
   name,
@@ -11,10 +11,24 @@ export default function ProfileCard({
   onLike,
   onReset,
 }) {
+  const [isAutoLiking, setIsAutoLiking] = useState(false);
+
   // Log the like count to the console whenever `likes` changes
   useEffect(() => {
     console.log(`Like count for ${name} changed to: ${likes}`);
   }, [likes]);
+
+  // Handle auto-like interval
+  useEffect(() => {
+    if (!isAutoLiking) return;
+
+    const interval = setInterval(() => {
+      onLike();
+    }, 1000);
+
+    // Cleanup interval when auto-liking stops or component unmounts
+    return () => clearInterval(interval);
+  }, [isAutoLiking, onLike]);
 
   return (
     <View style={styles.cardContainer}>
@@ -35,6 +49,11 @@ export default function ProfileCard({
 
       <View style={styles.buttonRow}>
         <Button title={likes > 0 ? "Liked!" : "Like"} onPress={onLike} />
+        {/* Toggle auto-like functionality */}
+        <Button
+          title={isAutoLiking ? "Stop" : "Start Auto-Like"}
+          onPress={() => setIsAutoLiking((prev) => !prev)}
+        />
         <Button title="Reset" onPress={onReset} />
       </View>
     </View>
