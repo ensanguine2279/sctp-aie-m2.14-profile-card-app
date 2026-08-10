@@ -14,6 +14,10 @@ export default function App() {
 
       <Text style={styles.counterText}>Likes: {likes}</Text>
 
+      <Text style={styles.message}>
+        {likes === 0 ? "Be the first to like this!" : "Thanks for the love!"}
+      </Text>
+
       <View style={styles.buttonRow}>
         <Button
           title={likes > 0 ? "Liked!" : "Like"}
@@ -61,5 +65,11 @@ const styles = StyleSheet.create({
   buttonRow: {
     flexDirection: "row",
     gap: 16,
+  },
+  message: {
+    fontSize: 14,
+    color: "#555555",
+    marginBottom: 16,
+    fontStyle: "italic",
   },
 });
