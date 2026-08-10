@@ -20,6 +20,10 @@ A single-screen app that displays:
 - Stored `likes` as a dictionary keyed by `profile.id`, to allow dynnamic look up and increments
 - This design makes the app more robust and scalable
 
+### Toggle heart character
+
+- Stored `isLiked` as a dictionary keyed by `profile.id`, to allow dynnamic look up and toggling of boolean state
+
 <details>
 <summary>Details</summary>
 
