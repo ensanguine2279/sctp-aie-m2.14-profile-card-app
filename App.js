@@ -15,7 +15,10 @@ export default function App() {
       <Text style={styles.counterText}>Likes: {likes}</Text>
 
       <View style={styles.buttonRow}>
-        <Button title="Like" onPress={() => setLikes((prev) => prev + 1)} />
+        <Button
+          title={likes > 0 ? "Liked!" : "Like"}
+          onPress={() => setLikes((prev) => prev + 1)}
+        />
         <Button title="Reset" onPress={() => setLikes(0)} />
       </View>
     </View>
