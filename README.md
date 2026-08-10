@@ -1,5 +1,4 @@
-<details>
-<summary>Assignment Description</summary>
+## Assignment Description
 
 Build a **Personal Profile Card App** that displays a simple profile and lets the user interact with it. The focus is on getting comfortable with React Native's core components and the `StyleSheet` approach to layout before the next lesson introduces more complex UI patterns.
 
@@ -11,6 +10,18 @@ A single-screen app that displays:
 - A counter showing how many times the profile has been "liked"
 - A Like button that increments the counter each time it is tapped
 - A Reset button that sets the counter back to zero
+
+### Notes
+
+#### Add an independent second profile
+
+- Created a profiles array containing 2 independent profiles
+- Created a `ProfileCard` pure view component to be used iteratively on the profiles array
+- Stored `likes` as a dictionary keyed by `profile.id`, to allow dynnamic look up and increments
+- This design makes the app more robust and scalable
+
+<details>
+<summary>Details</summary>
 
 ## Requirements
 

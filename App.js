@@ -1,30 +1,45 @@
+// App.js
 import { useState } from "react";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+
+import ProfileCard from "./components/ProfileCard";
+
+import { profiles } from "./data/profiles";
 
 export default function App() {
-  const [likes, setLikes] = useState(0);
+  // Store likes as an object keyed by profile ID, e.g., { 1: 0, 2: 0 }
+  const [likes, setLikes] = useState({});
+
+  // Update likes for a specific profile ID
+  const handleLike = (profileId) => {
+    setLikes((prevLikes) => ({
+      ...prevLikes,
+      // Increment the like count for the given profile ID, defaulting to 0 if it doesn't exist yet
+      [profileId]: (prevLikes[profileId] || 0) + 1,
+    }));
+  };
+
+  // Reset likes for a specific profile ID
+  const handleReset = (profileId) => {
+    setLikes((prevLikes) => ({
+      ...prevLikes,
+      [profileId]: 0,
+    }));
+  };
 
   return (
     <View style={styles.screen}>
-      <View style={styles.card}>
-        <Text style={styles.name}>Ng Kar How</Text>
-        <Text style={styles.bio}>Aspiring mobile developer</Text>
-        <Text style={styles.location}>Singapore</Text>
-      </View>
-
-      <Text style={styles.counterText}>Likes: {likes}</Text>
-
-      <Text style={styles.message}>
-        {likes === 0 ? "Be the first to like this!" : "Thanks for the love!"}
-      </Text>
-
-      <View style={styles.buttonRow}>
-        <Button
-          title={likes > 0 ? "Liked!" : "Like"}
-          onPress={() => setLikes((prev) => prev + 1)}
+      {profiles.map((profile) => (
+        <ProfileCard
+          key={profile.id}
+          name={profile.name}
+          bio={profile.bio}
+          location={profile.location}
+          likes={likes[profile.id] || 0}
+          onLike={() => handleLike(profile.id)}
+          onReset={() => handleReset(profile.id)}
         />
-        <Button title="Reset" onPress={() => setLikes(0)} />
-      </View>
+      ))}
     </View>
   );
 }
@@ -35,41 +50,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#f0f0f0",
-  },
-  card: {
-    backgroundColor: "#ffffff",
-    padding: 24,
-    borderRadius: 12,
-    alignItems: "center",
-    marginBottom: 24,
-  },
-  name: {
-    fontSize: 24,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  bio: {
-    fontSize: 16,
-    color: "#666666",
-    marginBottom: 4,
-  },
-  location: {
-    fontSize: 14,
-    color: "#888888",
-  },
-  counterText: {
-    fontSize: 18,
-    marginBottom: 16,
-    fontWeight: "600",
-  },
-  buttonRow: {
-    flexDirection: "row",
-    gap: 16,
-  },
-  message: {
-    fontSize: 14,
-    color: "#555555",
-    marginBottom: 16,
-    fontStyle: "italic",
   },
 });
